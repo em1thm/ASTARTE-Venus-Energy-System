@@ -204,9 +204,7 @@ def simulate(label: str, p: CellAssumptions, *, failed_source=None,
                 critical_ok=False
                 if daily_reason=='ok':
                     daily_reason=why
-        if critical_ok:
-            critical_days+=1
-        # Final 10-min slot: drive if feasible; otherwise stand by during that slot.
+        # The final slot still requires housekeeping when the drive is skipped.
         can_drive=critical_ok and not (failed_source is not None and
                       failed_source not in active and suspend_mobility_after_failure)
         drive_ok=False
@@ -228,8 +226,12 @@ def simulate(label: str, p: CellAssumptions, *, failed_source=None,
                 daily_ohmic+=h
                 daily_load+=HOUSEKEEPING_W*MOBILITY_H
                 daily_min_v.append(v)
-            elif daily_reason=='ok':
-                daily_reason=why
+            else:
+                critical_ok = False
+                # Keep the original decision and the mandatory fallback failure.
+                daily_reason += f"|final_housekeeping={why}"
+        if critical_ok:
+            critical_days += 1
         if daily_reason!='ok':
             failure_reasons[daily_reason]=failure_reasons.get(daily_reason,0)+1
         cumulative_ohmic_wh+=daily_ohmic

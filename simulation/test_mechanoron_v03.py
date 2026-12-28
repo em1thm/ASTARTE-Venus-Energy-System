@@ -80,5 +80,60 @@ class MissionTests(unittest.TestCase):
         b=electrical_point(CellAssumptions(resistance_ohm_per_cell=.3),.75,10)
         self.assertGreater(b['ohmic_w'],a['ohmic_w'])
 
+
+class CriticalServiceTests(unittest.TestCase):
+    """Check the four required slots against the published daily load schedule."""
+
+    def test_first_day_just_below_minimum_capacity(self):
+        # Independent one-day control: 19S4P, constant 25.08 V, 20% reserve.
+        # A 0.70 A limit permits all critical loads but prevents driving.
+        p = CellAssumptions(capacity_ah_per_cell=0.139, max_current_a_per_string=0.70,
+                            resistance_ohm_per_cell=0, ocv_soc_slope_v=0,
+                            daily_self_discharge=0)
+        row = simulate("below", p)["rows"][0]
+        self.assertAlmostEqual(row["load_energy_wh"], 9.5 - 0.25 / 6, places=5)
+        self.assertEqual(row["critical_ok"], 0)
+        self.assertEqual(row["mobility_ok"], 0)
+        self.assertEqual(row["reason"], "electrical_limit|final_housekeeping=reserve_exhaustion")
+
+    def test_first_day_at_and_above_minimum_capacity(self):
+        threshold_ah = 9.5 / (4 * 25.08 * 0.85 * 0.80)
+        for capacity in (threshold_ah, 0.140):
+            with self.subTest(capacity_ah=capacity):
+                p = CellAssumptions(capacity_ah_per_cell=capacity, max_current_a_per_string=0.70,
+                                    resistance_ohm_per_cell=0, ocv_soc_slope_v=0,
+                                    daily_self_discharge=0)
+                row = simulate("enough", p)["rows"][0]
+                self.assertEqual(row["critical_ok"], 1)
+                self.assertEqual(row["mobility_ok"], 0)
+                self.assertAlmostEqual(row["load_energy_wh"], 9.5, places=5)
+                self.assertEqual(row["reason"], "electrical_limit")
+
+    def test_last_day_missing_housekeeping(self):
+        report = simulate("day60", CellAssumptions(capacity_ah_per_cell=8.7131))
+        last = report["rows"][-1]
+        self.assertAlmostEqual(last["load_energy_wh"], 9.5 - 0.25 / 6, places=5)
+        self.assertEqual(report["critical_days"], 59)
+        self.assertEqual([x["day"] for x in report["rows"] if not x["critical_ok"]], [60])
+        self.assertIn("final_housekeeping=reserve_exhaustion", last["reason"])
+
+    def test_final_housekeeping_cannot_repair_missing_communications(self):
+        # Communications exceed the current cap even though standby is feasible.
+        row = simulate("radio", CellAssumptions(max_current_a_per_string=0.05))["rows"][0]
+        # This test checks the service flag independently of the radio fallback policy.
+        self.assertLess(row["load_energy_wh"], 9.5)
+        self.assertEqual(row["reason"], "electrical_limit")
+        self.assertEqual(row["critical_ok"], 0)
+        self.assertEqual(row["mobility_ok"], 0)
+
+    def test_published_cases_meet_full_day_energy_requirements(self):
+        for report in demonstration_cases():
+            with self.subTest(scenario=report["scenario"]):
+                self.assertEqual(report["critical_days"], 60)
+                self.assertEqual(sum(x["critical_ok"] for x in report["rows"]), 60)
+                for row in report["rows"]:
+                    expected_wh = 22.0 if row["mobility_ok"] else 9.5
+                    self.assertAlmostEqual(row["load_energy_wh"], expected_wh, places=5)
+
 if __name__=='__main__':
     unittest.main()
