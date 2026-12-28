@@ -6,6 +6,14 @@ I led the six-member Team Aldebaran in the [2022 NASA Space Apps Challenge](http
 
 [Capacity experiment](engineering/08-capacity-replay.md) · [Electrical model](engineering/07-electrochemical-model.md) · [Mechanical design](engineering/04-mechanical-analysis.md) · [Thermal analysis](engineering/03-thermal-analysis.md)
 
+## What holds the battery carrier in place?
+
+The two support beams touch the inside of a 60-face cover at room temperature. Under the assumed expansion mismatch at 465 °C, changing the mounting reference shifts the predicted interference from 0.43 to 0.76 mm. The cover and the historical spherical pressure model have different geometries.
+
+![Cold section and thermal fit](mechanics/section.png)
+
+[Inspect the STEP geometry, mounting assumptions and 48 cases](mechanics/README.md)
+
 ## Can a larger reserve compensate for an optimistic battery rating?
 
 A plan based on 20 Ah promises 46 driving days after a day-20 source loss. Replay those commands with 16 Ah cells and the first mandatory load goes unserved on day 47. Planning around 16 Ah instead preserves all 60 service days and allows 32 drives. Stopping at the fault allows 19.
@@ -69,4 +77,4 @@ The cell parameters are hypotheses. Equal load sharing, simplified network reach
 
 ## Project record
 
-The original team concept dates to 2022. The December 2026 simulation extensions, tests, plots and documentation were developed with AI assistance. All results above are computational. The repository separates the model inputs, controller decisions and replay outcomes so the assumptions can be challenged independently.
+The original team concept dates to 2022. The December 2026 simulation extensions, CAD interface studies, tests, plots and documentation were developed with AI assistance. All results above are computational. The repository separates the model inputs, controller decisions and replay outcomes so the assumptions can be challenged independently.
