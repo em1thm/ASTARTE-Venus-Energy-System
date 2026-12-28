@@ -1,12 +1,22 @@
-# ASTARTE | A 60-day energy budget for a Venus rover
+# ASTARTE | How much can a Venus rover afford to move?
 
-What should a rover do when it loses half its power sources? In this model, stopping all movement after a day-20 failure preserves **49.1%** of the surviving source's charge. Checking the energy reserve before each drive allows **27 additional driving days**, leaving **20.3%**. Both policies deliver the required daily services for 60 days. The second finishes close to the assumed 20% reserve.
+A 60-day rover has to keep its instruments running after losing a power source. The most fragile assumption in this study is how much charge the cells can actually deliver.
 
-[2022 NASA Space Apps submission](https://2022.spaceappschallenge.org/challenges/2022-challenges/exploring-venus/teams/team-aldebaran/) · [Model assumptions](engineering/07-electrochemical-model.md) · [120 policy runs](simulation/fault_timing.csv)
+I led the six-member Team Aldebaran in the [2022 NASA Space Apps Challenge](https://2022.spaceappschallenge.org/challenges/2022-challenges/exploring-venus/teams/team-aldebaran/). The team reached global judging as a Global Nominee. The 2026 redesign studies a hypothetical rover through electrical modelling and simulated failures.
 
-## From the team concept to a testable question
+[Capacity experiment](engineering/08-capacity-replay.md) · [Electrical model](engineering/07-electrochemical-model.md) · [Mechanical design](engineering/04-mechanical-analysis.md) · [Thermal analysis](engineering/03-thermal-analysis.md)
 
-I led Team Aldebaran, a six-person team, in the 2022 NASA Space Apps Challenge. Our energy-storage concept reached global judging as a Global Nominee. The 2026 study revisits the concept through network connectivity, charge inventory and electrical limits.
+## Can a larger reserve compensate for an optimistic battery rating?
+
+A plan based on 20 Ah promises 46 driving days after a day-20 source loss. Replay those commands with 16 Ah cells and the first mandatory load goes unserved on day 47. Planning around 16 Ah instead preserves all 60 service days and allows 32 drives. Stopping at the fault allows 19.
+
+![Results of 1800 synthetic mission replays](simulation/capacity.png)
+
+**The comparison that changed the design question.** A 20 Ah cell at a 36% reserve and a 16 Ah cell at a 20% reserve each start with 12.8 usable ampere-hours. Their planned drive calendars differ for 53 of 60 possible loss dates. Setting both self-discharge and the voltage slope to zero removes the difference. At 14 Ah both plans complete just 2 of 60 cases.
+
+[Inspect the controls and assumptions](engineering/08-capacity-replay.md) · [Replay code](simulation/capacity_replay.py) · [Results by capacity](simulation/capacity_summary.csv)
+
+## Earlier experiments with the battery rating known
 
 ![Driving days by source failure day for two policies](simulation/fault-timing.png)
 
@@ -43,15 +53,20 @@ A regression test checks the final ten minutes of housekeeping when driving is s
 
 ## Reproduce from the repository root
 
-Python 3.10+ with the standard library. The last three commands regenerate the CSV files.
+Python 3.10+ with the standard library. The scripts regenerate the CSV files. Figure scripts are optional and use Matplotlib.
 
 ~~~sh
 python -m unittest discover -s simulation -p "test_*.py"
 python simulation/mechanoron_v03.py simulation/mechanoron_v03_results.csv
 python simulation/fault_timing.py
 python simulation/reserve_study.py
+python simulation/capacity_replay.py
 ~~~
 
 [Daily records](simulation/mechanoron_v03_results.csv) · [Failure experiment](simulation/fault_timing.py) · [Thermal analysis](engineering/03-thermal-analysis.md) · [Mechanical screening](engineering/04-mechanical-analysis.md)
 
-The cell parameters are hypotheses. Equal load sharing, simplified network reachability and assumed losses limit the results. The next priority is to compare the assumed discharge curve and current limit with temperature-specific cell measurements before selecting hardware.
+The cell parameters are hypotheses. Equal load sharing, simplified network reachability and assumed losses limit the results. The next hardware priority is to compare the assumed discharge curve and current limit with temperature-specific cell measurements before selecting hardware.
+
+## Project record
+
+The original team concept dates to 2022. The December 2026 simulation extensions, tests, plots and documentation were developed with AI assistance. All results above are computational. The repository separates the model inputs, controller decisions and replay outcomes so the assumptions can be challenged independently.

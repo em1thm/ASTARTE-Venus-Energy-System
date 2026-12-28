@@ -1,0 +1,5 @@
+daily_self_discharge,slope_v,different_schedules,extra_requests,min_gap,max_gap
+0.0,0.0,0,0,0,0
+0.0,0.1,47,-18,-1,0
+0.001,0.0,53,59,0,2
+0.001,0.1,53,41,0,1
