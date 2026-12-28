@@ -6,6 +6,12 @@ I led the six-member Team Aldebaran in the [2022 NASA Space Apps Challenge](http
 
 [Capacity experiment](engineering/08-capacity-replay.md) · [Electrical model](engineering/07-electrochemical-model.md) · [Mechanical design](engineering/04-mechanical-analysis.md) · [Thermal analysis](engineering/03-thermal-analysis.md)
 
+## Can the cells supply ten minutes of driving?
+
+At half charge, a 75.25 W drive asks each cell for **0.617 A** with two sources and **1.306 A** with one. Losing half the parallel strings also lowers terminal voltage. A published five-cell test gives a useful reference for the size and duration of the current pulse.
+
+[Compare the four rover loads with the test protocol](engineering/09-load-benchmark.md) · [24 operating points](simulation/load_benchmark.csv)
+
 ## What holds the battery carrier in place?
 
 The two support beams touch the inside of a 60-face cover at room temperature. Under the assumed expansion mismatch at 465 °C, changing the mounting reference shifts the predicted interference from 0.43 to 0.76 mm. The cover and the historical spherical pressure model have different geometries.
@@ -71,6 +77,7 @@ python simulation/mechanoron_v03.py simulation/mechanoron_v03_results.csv
 python simulation/fault_timing.py
 python simulation/reserve_study.py
 python simulation/capacity_replay.py
+python simulation/load_benchmark.py
 ~~~
 
 [Daily records](simulation/mechanoron_v03_results.csv) · [Failure experiment](simulation/fault_timing.py) · [Thermal analysis](engineering/03-thermal-analysis.md) · [Mechanical screening](engineering/04-mechanical-analysis.md)
