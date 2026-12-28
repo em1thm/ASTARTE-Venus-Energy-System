@@ -14,6 +14,8 @@ The two support beams touch the inside of a 60-face cover at room temperature. U
 
 [Inspect the STEP geometry, mounting assumptions and 48 cases](mechanics/README.md)
 
+**[How much travel does the mount need?](mechanics/SEATS.md)** The sloping beam ends turn 0.428 mm of normal interference into 0.565 mm of axial travel per seat. With only one mobile end the stroke doubles, provided the carrier allows the beam to shift.
+
 ## Can a larger reserve compensate for an optimistic battery rating?
 
 A plan based on 20 Ah promises 46 driving days after a day-20 source loss. Replay those commands with 16 Ah cells and the first mandatory load goes unserved on day 47. Planning around 16 Ah instead preserves all 60 service days and allows 32 drives. Stopping at the fault allows 19.
