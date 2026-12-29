@@ -6,6 +6,12 @@ I led the six-member Team Aldebaran in the [2022 NASA Space Apps Challenge](http
 
 [Capacity experiment](engineering/08-capacity-replay.md) · [Electrical model](engineering/07-electrochemical-model.md) · [Mechanical design](engineering/04-mechanical-analysis.md) · [Thermal analysis](engineering/03-thermal-analysis.md)
 
+## Five minutes at 75 W or ten at 37.5 W?
+
+Both drives request 6.25 Wh. With 16 Ah cells and a 2 A limit, the lower-power schedule keeps all required services running for 51 of 60 simulated source-loss dates. The shorter drive does so for 38.
+
+[Compare equal-energy drives](engineering/10-drive-windows.md) · [Offline mission viewer](simulation/drive_viewer.html)
+
 ## Can the cells supply ten minutes of driving?
 
 At half charge, a 75.25 W drive asks each cell for **0.617 A** with two sources and **1.306 A** with one. Losing half the parallel strings also lowers terminal voltage. A published five-cell test gives a useful reference for the size and duration of the current pulse.
@@ -78,6 +84,8 @@ python simulation/fault_timing.py
 python simulation/reserve_study.py
 python simulation/capacity_replay.py
 python simulation/load_benchmark.py
+python simulation/drive_windows.py
+python simulation/build_drive_viewer.py
 ~~~
 
 [Daily records](simulation/mechanoron_v03_results.csv) · [Failure experiment](simulation/fault_timing.py) · [Thermal analysis](engineering/03-thermal-analysis.md) · [Mechanical screening](engineering/04-mechanical-analysis.md)
