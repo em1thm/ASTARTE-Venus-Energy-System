@@ -6,6 +6,8 @@ I led the six-member Team Aldebaran in the [2022 NASA Space Apps Challenge](http
 
 [Capacity experiment](engineering/08-capacity-replay.md) · [Electrical model](engineering/07-electrochemical-model.md) · [Mechanical design](engineering/04-mechanical-analysis.md) · [Thermal analysis](engineering/03-thermal-analysis.md)
 
+[Technical audit](validation/README.md) · [Physical test plan](validation/PROTOCOL.md) · [Blank measurement sheet](validation/measurements.csv)
+
 **[The drive on day 57](engineering/11-service-guard.md)** · A rounded charge display and a current meter help the rover choose which drive to skip. With a source lost on day 30 and 16 Ah cells, skipping one of the remaining 25 drives preserves the last day of science and radio service.
 
 ## Five minutes at 75 W or ten at 37.5 W?

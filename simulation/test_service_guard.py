@@ -64,3 +64,25 @@ class ServiceTests(unittest.TestCase):
             g.infer(3, -1, .8, .01)
         with self.assertRaises(ValueError):
             g.replay(1, 16, 'other')
+
+
+class SmallShiftRegression(unittest.TestCase):
+    def test_subdivision_offset_can_escape_consistency_check(self):
+        # The paired estimator assumes a stable offset. Preserve the negative control.
+        case = dict(loss=13, actual=14, bias=.001, bias_start=10)
+        optimistic = g.replay(policy='checked', **case)
+        conservative = g.replay(policy='history', **case)
+        self.assertIsNone(optimistic['fallback_day'])
+        self.assertEqual(optimistic['first_missed'], 60)
+        self.assertEqual(conservative['full_days'], 60)
+        self.assertLess(conservative['post_drives'], optimistic['post_drives'])
+
+    def test_single_reading_envelope_during_drift(self):
+        q = 14.
+        for day in range(1,61):
+            meter = day*.12
+            true = g.FACTOR**day-meter/15.5
+            displayed = round(true+.02*(day%7)/6,2)
+            low,q = g.update_floor(q,day,meter,displayed)
+            self.assertLessEqual(low,true+1e-9)
+            self.assertLessEqual(q,15.5+1e-9)

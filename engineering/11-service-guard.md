@@ -1,5 +1,7 @@
 # The drive on day 57
 
+**[Follow-up audit](../validation/README.md)** · Smaller display shifts exposed eleven incomplete missions with the consistency check. Use individual bounds as the comparison baseline when offset stability is unknown.
+
 A source fails on day 30. The remaining battery has 16 Ah cells, though the original plan assumed 20 Ah. In the [lower-power schedule](10-drive-windows.md), all 25 remaining drives run. A required load then goes unserved on day 60.
 
 Can the rover identify a drive to skip while it still has a choice?
