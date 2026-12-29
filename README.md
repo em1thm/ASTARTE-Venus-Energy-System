@@ -6,6 +6,8 @@ I led the six-member Team Aldebaran in the [2022 NASA Space Apps Challenge](http
 
 [Capacity experiment](engineering/08-capacity-replay.md) · [Electrical model](engineering/07-electrochemical-model.md) · [Mechanical design](engineering/04-mechanical-analysis.md) · [Thermal analysis](engineering/03-thermal-analysis.md)
 
+**[The drive on day 57](engineering/11-service-guard.md)** · A rounded charge display and a current meter help the rover choose which drive to skip. With a source lost on day 30 and 16 Ah cells, skipping one of the remaining 25 drives preserves the last day of science and radio service.
+
 ## Five minutes at 75 W or ten at 37.5 W?
 
 Both drives request 6.25 Wh. With 16 Ah cells and a 2 A limit, the lower-power schedule keeps all required services running for 51 of 60 simulated source-loss dates. The shorter drive does so for 38.
@@ -86,6 +88,8 @@ python simulation/capacity_replay.py
 python simulation/load_benchmark.py
 python simulation/drive_windows.py
 python simulation/build_drive_viewer.py
+python simulation/service_guard.py
+python simulation/check_offsets.py
 ~~~
 
 [Daily records](simulation/mechanoron_v03_results.csv) · [Failure experiment](simulation/fault_timing.py) · [Thermal analysis](engineering/03-thermal-analysis.md) · [Mechanical screening](engineering/04-mechanical-analysis.md)
